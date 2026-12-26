@@ -1,0 +1,9 @@
+GNU GENERAL PUBLIC LICENSE
+Version 2, June 1991
+
+This project distributes Linux kernel patches, configuration files, and build
+tooling under the terms of the GNU General Public License version 2 (GPL-2.0)
+as published by the Free Software Foundation.
+
+For the full license text, see:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt

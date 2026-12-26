@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/chosen";
+		__overlay__ {
+			/*
+			 * androidboot.product.*.sku: normally injected by ABL from the
+			 * stock vendor_boot bootconfig.  We fastboot-boot a plain
+			 * boot.img (no vendor_boot), so they are missing and
+			 * libvintf cannot find the device HAL manifest
+			 * (/vendor/etc/vintf/manifest_<vendor sku>.xml for SM8475 =
+			 * "cape", /odm/etc/vintf/manifest_<hardware sku>.xml =
+			 * "liuqin").  Without it servicemanager refuses every AIDL
+			 * HAL addService ("Failed CHECK in addService") and
+			 * hwservicemanager refuses every HIDL HAL.
+			 */
+			bootargs = "earlycon=simplefb keep_bootcon loglevel=8 ignore_loglevel console=tty0 initcall_blacklist=simplefb_driver_init clk_ignore_unused pd_ignore_unused cpuidle.off=1 fw_devlink=permissive selinux_force_permissive=1 allow_mismatched_32bit_el0 panic=10 androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.usbconfigfs=true androidboot.boot_devices=soc/1d84000.ufshc androidboot.product.vendor.sku=cape androidboot.product.hardware.sku=liuqin snd-dummy.enable=0";
+		};
+	};
+
+	fragment@1 {
+		target-path = "/soc/pinctrl@f100000";
+		__overlay__ {
+			gpio-reserved-ranges = <28 4>, <36 4>;
+		};
+	};
+};
