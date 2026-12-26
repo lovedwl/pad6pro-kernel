@@ -4,8 +4,8 @@
 
 | Branch | Kernel Release | Target Userspace | Status |
 | --- | --- | --- | --- |
-| **`liuqin-7.3`** (primary) | `7.3.6` (`android18-7.3-lts` + 148 commits) | Stock HyperOS 3 / Android 15 | ✅ **All subsystems + SELinux Enforcing + PSCI cpuidle + MGLRU verified** |
-| **`liuqin-6.12`** (reference) | `6.12.122` (`android16-6.12-lts` + 117 commits) | Stock HyperOS 3 / Android 15 | ✅ **All subsystems verified** |
+| **`liuqin-7.3`** (primary) | `7.3.6` (`android18-7.3-lts` + 149 commits) | Stock HyperOS 3 / Android 15 + Android 18 Beta 2 GSI verified | ✅ **All subsystems + SELinux Enforcing + GKI BTF/BPF + WLAN NAPI/UBSAN clean** |
+| **`liuqin-6.12`** (reference) | `6.12.122` (`android16-6.12-lts` + 117 commits) | Stock HyperOS 3 / Android 15 + Android 17 QPR2 GSI verified | ✅ **All subsystems + GKI BTF/BPF verified** |
 
 ## Subsystem Matrix (`liuqin-7.3`)
 
@@ -16,7 +16,7 @@
 | **Display (`msm_drm.ko`)** | ✅ | Dual-DSI 1800×2880@120Hz DSC, repeated sleep (`mdss_gdsc off-0`) ↔ wake cycles with `VBIF_AXI_HALT_CTRL0=0` and `DSI_ERR=0` |
 | **GPU (`msm_kgsl`)** | ✅ | Adreno 730v3 with per-process SMMU pagetables, `CONFIG_QCOM_KGSL_IOCOHERENCY_DEFAULT=y`, CX-scoped `adreno_smmu` runtime PM (`gpu_cx_gdsc off-0`, `GPU_CX_TO=0`, `GPU_FAULT=0`) |
 | **Touch & Stylus (`nt36523`)** | ✅ | Novatek NT36532 SPI touch + stylus attached via `drm_panel_follower` |
-| **Wi-Fi 6 & Bluetooth (`qca6490`)** | ✅ | PCIe RC0 with `GCC_PCIE_0_PHY_BCR` + dynamic `#iommu-cells` `iommu-map`; 5 GHz 160 MHz **2401.9 Mbps** (HE-MCS 11), 0% packet loss; BT `ttyHS0` 3.2 Mbps `state: ON` |
+| **Wi-Fi 6 & Bluetooth (`qca6490`)** | ✅ | PCIe RC0 with `GCC_PCIE_0_PHY_BCR` + dynamic `#iommu-cells` `iommu-map`; 5 GHz 160 MHz **2401.9 Mbps** (HE-MCS 11), 0% packet loss; clean `IDLE_SHUTDOWN`/`IDLE_RESTART` (0 NAPI WARN / 0 UBSAN); BT `ttyHS0` 3.2 Mbps `state: ON` |
 | **Audio (4×CS35L41)** | ✅ | AudioReach + 4×CS35L41 Halo DSP (`waipio-mtp-snd-card`), tertiary TDM + microphones |
 | **Camera + EVA + Flash** | ✅ | `camera.ko` + `msm-eva.ko` (`/dev/cvp`) + `leds-qti-flash.ko`; 50MP/20MP HDR live preview, JPEG capture, PM8350C torch/flash, concurrent with Wi-Fi 6 & BT |
 | **Video Codec (`msm_video`)** | ✅ | IRIS2 `/dev/video32,33`, hardware C2 H.264/HEVC encode (`screenrecord`) & decode |
