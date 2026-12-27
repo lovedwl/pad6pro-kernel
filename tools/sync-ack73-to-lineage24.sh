@@ -35,13 +35,13 @@ AUD=$SRC/techpack/audio
 
 RAMDISK_MODS=(
 	"qcom_dma_heaps.ko=$OUT/drivers/dma-buf/heaps/qcom_dma_heaps.ko"
-	"spi-geni-qcom.ko=$OUT/drivers/spi/spi-geni-qcom.ko"
+	"ucsi_glink.ko=$OUT/drivers/usb/typec/ucsi/ucsi_glink.ko"
+	"fsa4480.ko=$OUT/drivers/usb/typec/mux/fsa4480.ko"
 	"msm_drm.ko=$OUT/techpack/display/msm/msm_drm.ko"
+	"spi-geni-qcom.ko=$OUT/drivers/spi/spi-geni-qcom.ko"
 )
 
 DLKM_MODS=(
-	"ucsi_glink.ko=$OUT/drivers/usb/typec/ucsi/ucsi_glink.ko"
-	"fsa4480.ko=$OUT/drivers/usb/typec/mux/fsa4480.ko"
 	"snd_event_dlkm.ko=$AUD/soc/snd_event_dlkm.ko"
 	"q6_pdr_dlkm.ko=$AUD/dsp/q6_pdr_dlkm.ko"
 	"q6_notifier_dlkm.ko=$AUD/dsp/q6_notifier_dlkm.ko"

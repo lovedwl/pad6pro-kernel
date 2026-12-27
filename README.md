@@ -11,7 +11,7 @@
 
 ### 配套内核源码仓库
 - **内核仓库**：`android_kernel_xiaomi_liuqin`
-  - 分支 **`liuqin-7.3`**（当前主线，基于 `android18-7.3-lts` / `7.3.6`，**310 模块 IDA 深度审计 20/20 P1 全部清零**，推荐）
+  - 分支 **`liuqin-7.3`**（当前主线，基于 `android18-7.3-lts` / `7.3.6`，**310 模块 IDA 深度审计 20/20 P1 + 13/30 P2 清零**，推荐）
   - 分支 **`liuqin-6.12`**（长期参考基线，基于 `android16-6.12-lts` / `6.12.122`）
 - **本仓库 (`pad6pro-kernel`)**：构建/打包脚本 (`tools/`)、黄金 `.config` (`notes/routeA-*.config`)、ramdisk 加载器 (`tools/ramdisk/hsh.c`)、DT bootargs overlay (`tools/dts/`) 以及完整工程复盘与 310 模块 IDA 审计文档 (`notes/`)。
 
@@ -67,7 +67,7 @@ fastboot boot tmpdev/ack7.3/boot-desktop-ack73.img
 ### 后续路线图（Roadmap）
 在已经打通 **`android18-7.3-lts` (`7.3.6`)** 内核底座并完成 310 模块 IDA 审计 20/20 P1 清零的基础上：
 - [x] **Phase 1a — LineageOS 24.0 (Android 17) + ACK 7.3.6 零刷机 DSU 点亮**：源码构建完整 6 分区 DSU 并点亮 1800×2880@120Hz 桌面（`SELinux Enforcing`、免弹窗 ADB、全子系统就绪），配套同步/重打工具 `tools/sync-ack73-to-lineage24.sh` 与 `tools/repack-los24-dsu-boot.sh`；
-- [ ] **Phase 1b — 原生 `vendor_dlkm` 模块迁移**：将 56 个 `.ko` 迁入标准 `vendor_dlkm` 加载流程并逐步摆脱临时 ramdisk 加载器 (`hsh`)；
+- [x] **Phase 1b — 零 `hsh` 原生 `vendor_dlkm` 模块迁移（已达成 ✅）**：56 个 `.ko` 全部由原生 `vendor_modprobe.sh` 自动加载，ramdisk 缩至 1.5 MB（纯 Android 17 `/init` + `fstab.*`），实现从 `0.000s` 起全程纯 `SELinux Enforcing`；
 - [ ] **Phase 2 — 渐进式 AIDL HAL 升级**：把轻型与开源 HAL（Wi-Fi、Bluetooth、USB、Power、Thermal、Health、Display Composer3 / Allocator v2 / Mapper5、Video C2）升级至原生 AIDL；
 - [ ] **Phase 3 — 释放 ACK 7.3 满血特性**：摆脱 HyperOS `libutils` 39-bit 指针限制，解放 **`CONFIG_ARM64_VA_BITS=48`**、纯 **cgroup v2**、**`nftables`**，并补齐 USB3 / DP AltMode / PD 快充与 `dwc3-qcom` 活跃连接休眠保护；
 - [ ] **Phase 4 — 面向 Android 18**：待 Android 18 AOSP 正式发布后，直接基于现有 `liuqin-7.3` (`android18-7.3-lts`) 内核平滑跟进升级。
@@ -81,7 +81,7 @@ Upgrading the Linux kernel of **Xiaomi Pad 6 Pro (`liuqin`, SM8475 / Snapdragon 
 
 ### Repositories
 - **Kernel source**: `android_kernel_xiaomi_liuqin`
-  - Branch `liuqin-7.3` (primary, based on `android18-7.3-lts` / `7.3.6`, **20/20 P1 fixes from the 310-module IDA Pro audit resolved & hardware-verified**)
+  - Branch `liuqin-7.3` (primary, based on `android18-7.3-lts` / `7.3.6`, **20/20 P1 + 13/30 P2 fixes from the 310-module IDA Pro audit resolved**)
   - Branch `liuqin-6.12` (reference baseline, based on `android16-6.12-lts` / `6.12.122`)
 - **Tooling & docs** (`pad6pro-kernel`, this repo): build/packaging scripts, verified `.config` files, LineageOS 24 sync/DSU repack helpers, ramdisk helper (`tools/ramdisk/hsh.c`), bootargs DT overlay, and full engineering retrospectives & IDA audit reports.
 
@@ -91,7 +91,7 @@ Upgrading the Linux kernel of **Xiaomi Pad 6 Pro (`liuqin`, SM8475 / Snapdragon 
 
 ### Roadmap
 - [x] **Phase 1a — LineageOS 24.0 (Android 17) + ACK 7.3.6 DSU bring-up**: full 6-partition DSU desktop verified at 1800×2880@120Hz with SELinux Enforcing and all 20/20 IDA-audit P1 items resolved.
-- [ ] **Phase 1b — Native `vendor_dlkm` module loading**: transition all 56 `.ko` modules to native `vendor_dlkm` and retire the ramdisk bring-up helper (`hsh`).
+- [x] **Phase 1b — Native `vendor_dlkm` module loading (Done ✅)**: all 56 `.ko` modules loaded natively via `vendor_modprobe.sh` with a 1.5 MB pure Android 17 ramdisk (zero `hsh`/`busybox`) and pure `SELinux Enforcing` from `t = 0.000s`.
 - [ ] **Phase 2 — Progressive AIDL HAL migration**: replace legacy API-31 HIDL services with modern open-source AIDL HALs.
 - [ ] **Phase 3 — Unlock full Linux 7.3 capabilities**: enable **`CONFIG_ARM64_VA_BITS=48`**, pure **cgroup v2**, **`nftables`**, USB3 / DP AltMode / PD fast-charge validation, and active-USB suspend guard.
 - [ ] **Phase 4 — Android 18 readiness**: rebase directly onto Android 18 AOSP on top of `android18-7.3-lts`.

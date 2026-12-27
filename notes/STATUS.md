@@ -4,10 +4,10 @@
 
 | Branch | Kernel Release | Target Userspace | Status |
 | --- | --- | --- | --- |
-| **`liuqin-7.3`** (primary) | `7.3.6` (`android18-7.3-lts`, HEAD `bf823092d9`) | Stock HyperOS 3 / Android 15 + **LineageOS 24.0 (Android 17 DSU)** + Android 18 Beta 2 GSI | ✅ **All subsystems + SELinux Enforcing + 310-module IDA audit 20/20 P1 cleared** |
+| **`liuqin-7.3`** (primary) | `7.3.6` (`android18-7.3-lts`, HEAD `c480a17f86`) | Stock HyperOS 3 / Android 15 + **LineageOS 24.0 (Android 17 DSU)** + Android 18 Beta 2 GSI | ✅ **All subsystems + SELinux Enforcing + ZERO-hsh pure-Enforcing LineageOS 24.0 native vendor_dlkm + 20/20 P1 & 13/30 P2 cleared** |
 | **`liuqin-6.12`** (reference) | `6.12.122` (`android16-6.12-lts`) | Stock HyperOS 3 / Android 15 + Android 17 QPR2 GSI | ✅ **All subsystems + GKI BTF/BPF verified** |
 
-## Subsystem Matrix (`liuqin-7.3` @ `bf823092d9`)
+## Subsystem Matrix (`liuqin-7.3` @ `c480a17f86`)
 
 | Subsystem | Status | Verified Details |
 | --- | :---: | --- |

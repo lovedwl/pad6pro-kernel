@@ -11,6 +11,9 @@
 > | Batch 5 | `P1-05`, `P1-13`, `P1-14`, `P1-18` | `afc8ffc8f` | `dsi_panel` LP1/LP2 背光门控、`mbhc` GPIO12 物理开关、`adsprpc` SSR 队列、`mdss_dp0` 清理 |
 > | Batch 6 | `P1-15` | `7d71d075d`, `e74ba0531` | `/dev/smcinvoke` (`0660 system drmrpc`)、`ssgtzd: served new env`、CB_RSP 2-arg 修复、`UBSAN=0` |
 > | Batch 7 | `P1-17`, `P1-01` | `0065ac91a` | `thermal_message` (24 属性) + `power_save` (2 属性)、`/dev/xiaomi-touch` + `touch_dev` + `/proc/last_touch_events` (`NonUiNotifier` 0 错) |
+> | P2-A | `P2-21`, `P2-23`, `P2-27`, `P2-28` | `9f8e6eb48` | `ktz8866` `sysfs_notify`、`sde_kms` `old_crtc_state`、`secure_system_heap` 栈/回滚安全、`qcom,cp_{pixel,non_pixel}` 别名（全量 0 警告编通） |
+> | P2-B | `P2-31`, `P2-32` | `901d6e60c` | `cam_icp` `buf_data={0}` 清零、`msm-eva` 删两处多余 `cvp_hyp_assign_from_dsp()`（全量 0 警告编通） |
+> | P2-C | `P2-33`, `P2-36`, `P2-38`, `P2-42`, `P2-43`, `P2-44` | `59114128b` | MBHC 原厂键码、`cs35l41` `ramp_wq` 泄漏、TX/VA DMIC sample-rate 回退、充电 XM 通知/防烫归零/`request_vdm_cmd_store` 栈安全（全量 0 警告编通） |
 
 > - **审计日期**：2026-12-27（第一阶段触控/总线/背光 + 第二阶段 12 路并行全子系统审计合并，全部 P1 与重点 P2 由主控亲自复核）
 > - **对比基线**：我方 `src/ack-7.3`（分支 `liuqin-7.3-rebase`，审计时 HEAD `19a6975c3` 系工作区，当前已验证主线 `26b7833de` 同架构代码）vs 原厂 HyperOS 3 / Android 15 5.10 **全部 310 个出厂 `.ko`**（缓存于 `tmpdev/stock-ko/*.ko`）
