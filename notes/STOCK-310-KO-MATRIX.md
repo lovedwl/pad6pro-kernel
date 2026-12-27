@@ -1,6 +1,6 @@
 # Xiaomi Pad 6 Pro (`liuqin` / SM8475) 原厂 310 个 `.ko` 全景对照矩阵
 
-> 生成日期：2026-12-26 ｜ 对比基线：原厂 HyperOS 3 / Android 15 (`5.10.x` `/vendor_dlkm/lib/modules/*.ko`, 310 个) vs 当前已验证 **ACK 7.3.6 (`7.3.6-g060d69d0b424`)** (`boot-desktop-ack73.img`, md5 `87ab1b667bdf74f1913aba1ce23f9048`)。
+> 更新日期：2026-12-27 ｜ 对比基线：原厂 HyperOS 3 / Android 15 (`5.10.x` `/vendor_dlkm/lib/modules/*.ko`, 310 个) vs 当前已验证 **ACK 7.3.6 (`7.3.6-g0065ac91a791`)**（310 模块 IDA 审计 20/20 P1 全部清零）。
 
 ## 1. 分类统计汇总（310 / 310 全覆盖）
 
@@ -11,15 +11,14 @@
 | ✅ 已移植并打包加载 (.ko) | **51** | 直接同名移植并打入 `boot-desktop-ack73.img` 运行（+5 个主线同名替代/配套模块 = 共 56 个已加载 `.ko`） |
 | 🔄 内置替代 (=y) | **41** | 由 ACK 7.3 mainline 驱动直接内置替代（时钟/UFS/USB/I2C/GPI/PMIC/GLINK/Remoteproc/QRTR/zram 等） |
 | 🟡 已编未打包 (高通温控/调频/低功耗) | **25** | 源码已在 `src/ack-7.3` 编通（含 `qti-adc-tm`/`bcl_soc`/`msm_lmh_dcvs` 等），当前走主线温控/调频，中后期可按需加载 |
-| ⛔ 未移植 (小米私有/无公开源码) | **24** | 小米墓碑 (`millet_*`)、游戏加速 (`migt`)、磁吸键盘 (`nanosic_driver`)、统一触控 (`xiaomi_touch`) 等 |
+| ⛔ 未移植 (小米私有/无公开源码) | **22** | 小米墓碑 (`millet_*`)、游戏加速 (`migt`)、磁吸键盘 (`nanosic_driver`) 等（注：`xiaomi_touch` 与 `mi_thermal_interface` 已按 IDA 规格自研内置 `=y`） |
 | 🟡 已编未打包 (辅助外设/服务) | **17** | 如 `snd-usb-audio-qmi.ko`（Type-C USB 数字耳机卸载）、`qcom-i2c-pmic.ko` 等，按需打包 |
 | ⏭️ 未移植 (已编过，蜂窝/IPA/RMNET) | **15** | 蜂窝基带数据加速通道（Wi-Fi 版平板无基带） |
 | ⏭️ 未移植 (已编过，Gunyah 虚拟化) | **7** | Gunyah Hypervisor / TrustVM（普通桌面无需） |
 | ⏭️ 未移植 (已编过，MHI 设备侧) | **6** | MHI Endpoint/Modem 控制（本机 WLAN 用主机侧 `mhi.ko`） |
-| ✅ 内置 (=y) | **4** | `msm_kgsl` (GPU)、`btpower` (BT)、`nt36532_touch` (触控/手写笔)、`qseecom-mod` (TEE) 已移植并编入内核 |
+| ✅ 内置 (=y) | **7** | `msm_kgsl` (GPU)、`btpower` (BT)、`nt36532_touch` (触控/手写笔)、`qseecom-mod` (TEE)、`smcinvoke_mod` (`/dev/smcinvoke`)、`mi_thermal_interface` (`thermal_message`/`power_save`)、`xiaomi_touch` (`/dev/xiaomi-touch`) 已移植并编入内核 |
 | 🔄 同名替代 (.ko) | **2** | `spi-msm-geni.ko` → `spi-geni-qcom.ko`、`fsa4480-i2c.ko` → `fsa4480.ko` |
-| ✅ 内置替代 (=y) | **1** | `panel_event_notifier.ko` → 桥接至 mainline `drm_panel_follower` |
-| 🔄 暂未启用 | **1** | `smcinvoke_mod.ko`（当前 HyperOS 走 `qseecom`） |
+| ✅ 内置替代 (=y) | **1** | `panel_event_notifier.ko` → 原厂 `panel_event_notifier.c` 内置 `=y`（`CONFIG_QCOM_PANEL_EVENT_NOTIFIER=y`） |
 | 🔄 未启用 | **1** | `qcom_soc_wdt.ko`（SM8475 TZ 禁非安全 APPS WDT） |
 | **合计（原厂 `/vendor_dlkm` 模块）** | **310** | **310 / 310 完整覆盖，0 遗漏** |
 
@@ -159,7 +158,7 @@
 | 118 | `mi_cnss_statistic.ko` | 15K | GPL v2 | ✅ 已移植并打包加载 (.ko) | xiaomi-liuqin-t-oss | 小米 Wi-Fi 统计 Netlink 模块 | 运行中 |
 | 119 | `mi_freqwdg.ko` | 36K | GPL | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米 CPU 频率看门狗/调度监控 | 按需逆向或永久跳过 |
 | 120 | `mi_mempool.ko` | 52K | GPL | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米自定义内存池加速 | 按需逆向或永久跳过 |
-| 121 | `mi_thermal_interface.ko` | 57K | GPL v2 | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米温控 sysfs 接口（配合 mi_thermald） | 按需逆向或永久跳过 |
+| 121 | `mi_thermal_interface.ko` | 57K | GPL v2 | ✅ 已移植并内置 (=y) | 按 IDA 规格重写 (`drivers/thermal/mi_thermal_interface.c`) | 小米温控 sysfs 接口 (`/sys/class/thermal/thermal_message` 24 属性 + `power_save` 2 属性) | 已验证运行中 (`0065ac91a`) |
 | 122 | `microdump_collector.ko` | 20K | GPL v2 | ⏭️ 未移植 (高通调试/统计/诊断) | qcom-msm-5.10 (多数已编未打) | CoreSight/STM/QDSS/DCC/休眠统计/诊断日志模块 | 无需（调试按需） |
 | 123 | `migt.ko` | 114K | GPL | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米游戏加速 (MI Game Turbo) 调度器钩子 | 按需逆向或永久跳过 |
 | 124 | `miicmpfilter.ko` | 17K | GPL v2 | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米 ICMP 网络包过滤 | 按需逆向或永久跳过 |
@@ -299,7 +298,7 @@
 | 258 | `sla.ko` | 46K | GPL v2 | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米 Smart Link Aggregation (SLA) Wi-Fi/蜂窝智能切换 | 按需逆向或永久跳过 |
 | 259 | `slim-qcom-ngd-ctrl.ko` | 119K | GPL v2 | ⏭️ 未移植 (无该硬件/异平台/旧架构) | qcom-msm-5.10 / CLO | SLIMbus 控制器，本机走 SoundWire/TDM | 无需（无此硬件/非本平台） |
 | 260 | `slimbus.ko` | 55K | GPL v2 | ⏭️ 未移植 (无该硬件/异平台/旧架构) | qcom-msm-5.10 / CLO | SLIMbus 总线，本机不用 | 无需（无此硬件/非本平台） |
-| 261 | `smcinvoke_mod.ko` | 286K | GPL v2 | 🔄 暂未启用 | mainline 7.3 qcom_tzmem / smcinvoke 可选 | QTEE SMCInvoke 通道（当前 HyperOS DRM/Keymint 走 qseecom） | 可按需评估 |
+| 261 | `smcinvoke_mod.ko` | 286K | GPL v2 | ✅ 已移植并内置 (=y) | `drivers/soc/qcom/smcinvoke*.c` (`CONFIG_QCOM_SMCINVOKE=y`) | QTEE SMCInvoke 通道 (`/dev/smcinvoke`，Widevine L1 / `ssgtzd` / `qteeconnector`) | 已验证运行中 (`e74ba0531`) |
 | 262 | `smp2p.ko` | 32K | GPL v2 | 🔄 内置替代 (=y) | mainline 7.3 qcom_smp2p | 点对点共享内存中断 (SMP2P) | 由主线接管 |
 | 263 | `smp2p_sleepstate.ko` | 14K | GPL v2 | 🟡 已编未打包 (高通温控/调频/低功耗) | qcom-msm-5.10 (多数已编未打) | 高通温控散热/BCL/LMh/SCM/Memlat/LPM 调优模块（当前走主线 cpufreq/thermal） | 中后期省电/温控优化可选 |
 | 264 | `snd-usb-audio-qmi.ko` | 76K | GPL v2 | 🟡 已编未打包 (辅助外设/服务) | qcom-msm-5.10 (已编未打) | USB Type-C 数字耳机 ADSP 卸载音频（插 Type-C DAC 耳机时有用） | 按需（Type-C USB 音频 / 快充） |
@@ -343,7 +342,7 @@
 | 302 | `wcd_core_dlkm.ko` | 62K | GPL v2 | ✅ 已移植并打包加载 (.ko) | CLO audio-kernel-ar | WCD 音频编解码器核心库 | 运行中 |
 | 303 | `wlan_firmware_service.ko` | 81K | GPL v2 | ✅ 已移植并打包加载 (.ko) | qcom-msm-5.10 | QCA6490 QMI 固件协议定义 | 运行中 |
 | 304 | `wsa883x_dlkm.ko` | 100K | GPL v2 | ✅ 已移植并打包加载 (.ko) | CLO audio-kernel-ar | WSA883x 功放驱动（machine_dlkm 依赖） | 运行中 |
-| 305 | `xiaomi_touch.ko` | 62K | GPL | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米统一触控抽象层 (/dev/xiaomi-touch，游戏触控采样/防误触) | 按需逆向或永久跳过 |
+| 305 | `xiaomi_touch.ko` | 62K | GPL | ✅ 已移植并内置 (=y) | 按 IDA 规格重写 (`drivers/input/touchscreen/xiaomi_touch.c`) | 小米统一触控抽象层 (`/dev/xiaomi-touch`、`/sys/class/touch/touch_dev`、`/proc/last_touch_events`) | 已验证运行中 (`0065ac91a`) |
 | 306 | `xiaomifp.ko` | 15K | GPL | ⏭️ 未移植 (无该硬件/异平台/旧架构) | qcom-msm-5.10 / CLO | 小米指纹扩展，Pad 6 Pro 无指纹 | 无需（无此硬件/非本平台） |
 | 307 | `xlogchar.ko` | 28K | GPL v2 | ⏭️ 未移植 (高通调试/统计/诊断) | qcom-msm-5.10 (多数已编未打) | CoreSight/STM/QDSS/DCC/休眠统计/诊断日志模块 | 无需（调试按需） |
 | 308 | `xm_power.ko` | 12K | GPL | ⛔ 未移植 (小米私有/无公开源码) | 无公开源码 (仅原厂 .ko) | 小米功耗统计/充电策略辅助模块（已在树里编过但未打包） | 按需逆向或永久跳过 |
