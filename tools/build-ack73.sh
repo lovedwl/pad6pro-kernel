@@ -19,7 +19,7 @@
 #   SKIP_VIDEO=1   skip techpack/video
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT=$PAD6PRO_ROOT
 SRC=$ROOT/src/ack-7.3
 OUT=$ROOT/out/ack-7.3
 CFG=$OUT/.config
@@ -49,8 +49,10 @@ check_n() {
 }
 
 echo "==> Checking ACK 7.3 Route-A .config invariants"
-if ! grep -qx "CONFIG_ARM64_VA_BITS=39" "$CFG"; then
-	echo "ERROR: CONFIG_ARM64_VA_BITS must be 39" >&2
+WANT_VA="${ALLOW_VA39:+39}"
+WANT_VA="${WANT_VA:-48}"
+if ! grep -qx "CONFIG_ARM64_VA_BITS=${WANT_VA}" "$CFG"; then
+	echo "ERROR: CONFIG_ARM64_VA_BITS must be ${WANT_VA} (set ALLOW_VA39=1 for hyperos3-last-39bit)" >&2
 	exit 1
 fi
 for sym in \
@@ -173,7 +175,7 @@ BASE_DTB="$OUT/arch/arm64/boot/dts/qcom/sm8475-xiaomi-liuqin.dtb"
 	# selinux_permissive_kernel=1 ready for Enforcing transition.
 	sed -e 's/ cpuidle\.off=1//' \
 	    -e 's/selinux_force_permissive=1/selinux_force_permissive=1 selinux_permissive_kernel=1/' \
-		"${BOOTARGS_DTS:-$ROOT/tools/dts/routeA-bootargs-overlay.dts}" > "$PACKDIR/routeA-bootargs-ack73.dts"
+		"$TMP/routeA-bootargs-overlay.dts" > "$PACKDIR/routeA-bootargs-ack73.dts"
 	"$DTC" -@ -I dts -O dtb -o "$PACKDIR/routeA-bootargs.dtbo" \
 		"$PACKDIR/routeA-bootargs-ack73.dts" 2>&1 | grep -v Warning || true
 	"$FD" -i "$BASE_DTB" -o "$PACKDIR/boot-ack73-routeA.dtb" \
