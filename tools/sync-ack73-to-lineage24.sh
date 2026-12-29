@@ -1,13 +1,13 @@
 #!/bin/bash
 # Sync our verified ACK 7.3.6 kernel Image, ABL-safe DTB, and all 55 .ko modules
-# into ${LINEAGE_DIR:-$ROOT/../lineage24-liuqin}/device/xiaomi/liuqin-kernel (replacing stock 5.10).
+# into $LINEAGE24_ROOT/device/xiaomi/liuqin-kernel (replacing stock 5.10).
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT=$PAD6PRO_ROOT
 SRC=$ROOT/src/ack-7.3
 OUT=$ROOT/out/ack-7.3
 DTB=$ROOT/tmpdev/ack7.3/boot-ack73-routeA.sym.dtb
-DEST="${1:-${LINEAGE_DIR:-$ROOT/../lineage24-liuqin}/device/xiaomi/liuqin-kernel}"
+DEST="${1:-$LINEAGE24_ROOT/device/xiaomi/liuqin-kernel}"
 
 unset APPIMAGE APPDIR ARGV0 OWD LD_LIBRARY_PATH || true
 
@@ -81,6 +81,8 @@ DLKM_MODS=(
 	"synx-driver.ko=$OUT/drivers/media/platform/msm/synx/synx-driver.ko"
 	"qti_battery_charger_main_m81.ko=$OUT/drivers/power/supply/qti_battery_charger_main_m81.ko"
 	"leds-qti-flash.ko=$OUT/drivers/leds/leds-qti-flash.ko"
+	"fpc1552.ko=$OUT/drivers/input/fingerprint/fpc_ta/fpc1552.ko"
+	"xiaomifp.ko=$OUT/drivers/input/fingerprint/xiaomi_fp/xiaomifp.ko"
 	"camera.ko=$SRC/techpack/camera/camera.ko"
 	"msm_video.ko=$SRC/techpack/video/msm_video.ko"
 	"msm-eva.ko=$SRC/techpack/eva/msm/msm-eva.ko"
