@@ -19,7 +19,7 @@
 #   SKIP_VIDEO=1   skip techpack/video
 set -euo pipefail
 
-ROOT=$PAD6PRO_ROOT
+ROOT="${ROOT:-$(cd "$(dirname "$0")/.." ROOT=$WORKSPACEROOT=$WORKSPACE pwd)}"
 SRC=$ROOT/src/ack-7.3
 OUT=$ROOT/out/ack-7.3
 CFG=$OUT/.config
@@ -174,6 +174,9 @@ BASE_DTB="$OUT/arch/arm64/boot/dts/qcom/sm8475-xiaomi-liuqin.dtb"
 	# PSCI cpuidle is verified clean (drop cpuidle.off=1), and keep
 	# selinux_permissive_kernel=1 ready for Enforcing transition.
 	sed -e 's/ cpuidle\.off=1//' \
+	    -e 's/ pd_ignore_unused//' \
+	    -e 's/ clk_ignore_unused//' \
+	    -e 's/panic=10/panic=10 mem_sleep_default=s2idle/' \
 	    -e 's/selinux_force_permissive=1/selinux_force_permissive=1 selinux_permissive_kernel=1/' \
 		"$TMP/routeA-bootargs-overlay.dts" > "$PACKDIR/routeA-bootargs-ack73.dts"
 	"$DTC" -@ -I dts -O dtb -o "$PACKDIR/routeA-bootargs.dtbo" \
